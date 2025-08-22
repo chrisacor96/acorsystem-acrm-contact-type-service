@@ -1,0 +1,29 @@
+package com.acorsystem.acrm.contact.type.service.infrastructure.config;
+
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Contact;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.info.License;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class SwaggerConfig {
+
+    @Bean
+    public OpenAPI customOpenAPI() {
+        return new OpenAPI()
+                .info(new Info()
+                        .title("ACRM - Contact Type Service API")
+                        .description("Microservicio para la gestión de tipos de contacto en el CRM de Acor System")
+                        .version("1.0.0")
+                        .contact(new Contact()
+                                .name("Equipo de Desarrollo Acor System")
+                                .email("soporte@acorsystem.com")
+                                .url("https://acorsystem.com"))
+                        .license(new License()
+                                .name("Apache 2.0")
+                                .url("http://springdoc.org")));
+    }
+
+}
